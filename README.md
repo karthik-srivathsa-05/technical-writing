@@ -26,6 +26,10 @@ A score is produced by a measurement process: a task definition, sample, environ
 - **State the limits of the evidence.** A benchmark result is not a universal capability claim.
 - **Distinguish established findings from proposals.** Original frameworks in these articles are presented as working syntheses, not validated scientific contributions.
 
+## Reproducibility work
+
+The portfolio now includes an [offline artifact-audit scaffold](replications/evaluator-disagreement/README.md) for a recent study comparing native benchmark scoring, LLM judges, and commit-boundary checks. It pins a public replication archive, checks descriptive counts and trace consistency, and states explicitly what it does not reproduce. The research archive has not yet been audited; no independent replication result is claimed.
+
 ## About
 
 This repository is an independent writing portfolio. The current articles are AI-assisted working drafts that have been researched and edited with human oversight; they are not presented as unaided original research. Before using an article as a personal writing sample, the author should independently verify its claims and references, add their own analysis and examples, and revise it into a form they can defend. Examples are illustrative unless explicitly identified as empirical. The repository does not reproduce confidential employer, client, university, or private-project material.
