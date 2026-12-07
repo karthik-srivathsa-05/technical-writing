@@ -10,14 +10,12 @@ This list supports the essays in the repository. The references are grouped by t
 ## LLM-as-a-judge
 
 - Zheng, L. et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper.pdf). *NeurIPS 2023*. Studies LLM judges, comparison with human preferences, and limitations including position and verbosity effects.
-- Norman, J. D., Rivera, M. U., and Hughes, D. A. (2026). [Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias](https://arxiv.org/abs/2606.19544). *arXiv preprint*. Recent study of judge agreement, test–retest consistency, and bias; interpret as a preprint rather than settled consensus.
 
 ## Interactive and agent evaluation
 
 - Liu, X. et al. (2023). [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688). *ICLR 2024*. Multi-environment evaluation of LLM agents.
 - Zhou, S. et al. (2023). [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854). *ICLR 2024*. Reproducible web environment with long-horizon tasks and functional completion checks.
 - Xie, T. et al. (2024). [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972). Evaluation environment for computer-use agents with initial-state setup and execution-based checks.
-- Kehkashan, T. et al. (2026). [From Benchmarks to Deployment: A Comprehensive Review of Agentic AI Evaluation](https://doi.org/10.1007/s10462-026-11571-0). *Artificial Intelligence Review*. Review of benchmark methods and deployment-relevant evaluation dimensions.
 
 ## Reading guidance
 
