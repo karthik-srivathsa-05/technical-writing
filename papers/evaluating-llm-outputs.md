@@ -182,7 +182,7 @@ This approach does not make judgement perfectly objective. It makes the assumpti
 
 - Liang, P. et al. (2022). [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110). *arXiv:2211.09110*. Introduces broad scenario coverage and multi-metric evaluation.
 - Zheng, L. et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper.pdf). *NeurIPS 2023*. Studies agreement with human preferences and judge limitations.
-- Truong, S. T. and Koyejo, S. (2026). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. A living textbook on validity, reliability, and measurement design.
+- Truong, S. T. and Koyejo, S. (2026). [AI Measurement Science](https://aimsbook.org/). Stanford University. A living textbook on validity, reliability, and measurement design.
 - Truong, S. T. and Koyejo, S. (2025). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. A textbook on validity, reliability, and the foundations of AI evaluation.
 
 ---
