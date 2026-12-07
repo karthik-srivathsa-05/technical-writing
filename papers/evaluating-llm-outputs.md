@@ -115,7 +115,7 @@ Human review is not automatically consistent. Reviewers may interpret vague labe
 
 Model-based judges make open-ended evaluation cheaper to scale, but they are also measurement instruments. Zheng et al. (2023) studied LLM judges against human preferences and identified issues including position bias, verbosity bias, self-enhancement bias, and limited reasoning ability. Their results support a useful role for model judges, but not an assumption that every judge is unbiased or valid for every task.
 
-A 2026 study by Norman, Rivera, and Hughes examines agreement, test–retest consistency, and bias across judges and benchmarks. Its central lesson is that a judge can be repeatable while still exhibiting systematic bias; consistency alone is not sufficient evidence of validity. The study is a recent preprint, so its results should be read with that status in mind.
+The broader measurement-science literature makes the same distinction: reliability concerns consistency, while validity concerns whether the evidence supports the intended interpretation. A judge that repeats the same decision is not necessarily measuring the intended quality. The Stanford *AI Measurement Science* textbook develops this distinction for AI evaluation and discusses how benchmark results support (or fail to support) broader claims.
 
 For a practical judge-validation exercise:
 
@@ -182,7 +182,7 @@ This approach does not make judgement perfectly objective. It makes the assumpti
 
 - Liang, P. et al. (2022). [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110). *arXiv:2211.09110*. Introduces broad scenario coverage and multi-metric evaluation.
 - Zheng, L. et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper.pdf). *NeurIPS 2023*. Studies agreement with human preferences and judge limitations.
-- Norman, J. D., Rivera, M. U., and Hughes, D. A. (2026). [Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias](https://arxiv.org/abs/2606.19544). *arXiv preprint*. Recent evidence on judge agreement, consistency, and bias.
+- Truong, S. T. and Koyejo, S. (2026). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. A living textbook on validity, reliability, and measurement design.
 - Truong, S. T. and Koyejo, S. (2025). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. A textbook on validity, reliability, and the foundations of AI evaluation.
 
 ---
