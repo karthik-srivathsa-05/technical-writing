@@ -21,6 +21,8 @@ This list supports the essays in the repository. The references are grouped by t
 - Huang, J. et al. (2026). [Task Success Is Not Enough: Side-effect-Aware Evaluation of Tool-Using Language Model Agents](https://arxiv.org/abs/2610.34167). *NeurIPS 2026*. Introduces SABench for goal completion and authorization compliance.
 - Zhu, D. et al. (2026). [When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents](https://arxiv.org/abs/2606.05806). *arXiv preprint*.
 - Kaynar, G., Yan, B., and Kingsford, C. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://gunkaynar.com/publications/fabricate.html). *NeurIPS 2026 Workshop: Who Verifies the Agents?*
+- Liu, Y., Liu, Y., and Lu, Q. (2026). [RetryBench: Separating Retry Permission from Recovery Outcomes in GPT Tool Use](https://arxiv.org/abs/2610.15884). *arXiv preprint*. Separates retry permission under a tool contract from the outcome of recovery.
+- Li, J. (2026). [LIMBO: how LLM agents recover when a write's outcome is uncertain](https://github.com/jaxblack/limbo-bench). Public benchmark code and analysis project. Includes post-commit timeouts, late commits, partial writes, duplicate delivery, contract variants, and effect-ledger grading. Its associated manuscript should be treated according to its current publication status; the public repository is the directly inspectable artifact.
 
 ## Reading guidance
 
