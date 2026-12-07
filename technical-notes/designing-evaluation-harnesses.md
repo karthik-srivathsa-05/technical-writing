@@ -196,6 +196,16 @@ Before trusting a harness for a system comparison, check:
 
 If these conditions are absent, the harness may still be useful for quick development. Its output should simply be treated as exploratory rather than as a robust comparative result.
 
+## 10. Related work and scope
+
+The engineering practices above should be read alongside recent empirical work rather than as a claim that traceability or failure attribution is a new research direction.
+
+- **TraceTrial-Bench** (Cao et al., 2026) evaluates agent harness reliability across context, execution, governance, lifecycle, observability, tools, and verification. It captures trajectories, gathers evidence from multiple system layers, and studies run-level failure attribution across several harnesses.
+- **When Evaluators of AI Agents Disagree** (Im, 2026) compares native benchmark scoring, LLM judges, policy-aware judges, and a minimal commit-boundary evaluator on the same agent episodes. Its results illustrate why evaluator repeatability and agreement with the target construct must be measured separately.
+- **LIMBO** (Li, 2026) provides a fault-injection environment for uncertain tool writes and grades committed effects independently of agent claims.
+
+These works overlap with several recommendations in this note: preserve traces, expose evidence provenance, separate system outcomes from harness behaviour, and inspect the evaluator itself. The contribution here is only an introductory engineering checklist and architecture sketch. It is not an empirical comparison, a new harness design, or a validated standard.
+
 ## Conclusion
 
 The central design objective for an evaluation harness is not producing a score quickly. It is preserving the evidence needed to interpret that score.
@@ -204,4 +214,4 @@ A harness becomes more useful when it makes the test definition, environment, ac
 
 ---
 
-*This note proposes general engineering practices. The schema and component breakdown are illustrative and have not been benchmarked as a software architecture.*
+*This note is an engineering synthesis. The schema and component breakdown are illustrative and have not been benchmarked as a software architecture; the related work above should be consulted for empirical treatment of harness reliability, evaluator disagreement, and tool-failure recovery.*
