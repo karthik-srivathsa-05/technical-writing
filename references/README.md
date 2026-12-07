@@ -4,7 +4,7 @@ This list supports the essays in the repository. The references are grouped by t
 
 ## AI evaluation as measurement
 
-- Truong, S. T. and Koyejo, S. (2025). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. Textbook covering validity, reliability, data, measurement models, and benchmark design.
+- Truong, S. T. and Koyejo, S. (2026). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University. Textbook covering validity, reliability, data, measurement models, and benchmark design.
 - Liang, P. et al. (2022). [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110). *arXiv:2211.09110*. A broad evaluation framework using multiple scenarios and metrics, including accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency.
 
 ## LLM-as-a-judge
