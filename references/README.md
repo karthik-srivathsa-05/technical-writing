@@ -19,9 +19,8 @@ This list supports the essays in the repository. The references are grouped by t
 - Debenedetti, E. et al. (2024). [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352). *NeurIPS 2024*. Evaluates task utility and security properties under prompt-injection attacks.
 - Andriushchenko, M. et al. (2025). [AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents](https://arxiv.org/abs/2410.09024). *ICLR 2025*. Evaluates harmful multi-step agent requests and jailbreak robustness.
 - Huang, J. et al. (2026). [Task Success Is Not Enough: Side-effect-Aware Evaluation of Tool-Using Language Model Agents](https://arxiv.org/abs/2610.34167). *NeurIPS 2026*. Introduces SABench for goal completion and authorization compliance.
-- Sah, D. et al. (2026). [UndoBench: Separating Task Competence from Recovery Capability in Tool-Using AI Agents](https://arxiv.org/abs/2610.05622). *arXiv preprint*.
 - Zhu, D. et al. (2026). [When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents](https://arxiv.org/abs/2606.05806). *arXiv preprint*.
-- Kaynar, G. et al. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://arxiv.org/abs/2611.28341). *arXiv preprint*.
+- Kaynar, G., Yan, B., and Kingsford, C. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://gunkaynar.com/publications/fabricate.html). *NeurIPS 2026 Workshop: Who Verifies the Agents?*
 
 ## Reading guidance
 
