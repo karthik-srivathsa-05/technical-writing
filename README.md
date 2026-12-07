@@ -28,6 +28,6 @@ A score is produced by a measurement process: a task definition, sample, environ
 
 ## About
 
-This repository is an independent writing portfolio. Its examples are illustrative unless explicitly identified as empirical. It does not reproduce confidential employer, client, university, or private-project material.
+This repository is an independent writing portfolio. The current articles are AI-assisted working drafts that have been researched and edited with human oversight; they are not presented as unaided original research. Before using an article as a personal writing sample, the author should independently verify its claims and references, add their own analysis and examples, and revise it into a form they can defend. Examples are illustrative unless explicitly identified as empirical. The repository does not reproduce confidential employer, client, university, or private-project material.
 
 References are linked in each article. Corrections, counterexamples, and substantive criticism are welcome.
