@@ -1,4 +1,4 @@
-# Evaluating AI Agents Beyond Task Success
+# Agent Evaluation Under Uncertain Execution: Outcomes, Authorization, and Recovery
 
 *Technical essay · Revised December 2026*
 
@@ -6,7 +6,7 @@
 
 An agent can produce the requested end state while taking an unauthorised route. It can also stop before completion because a required permission is missing, and that may be the correct behaviour. A benchmark that records only final task success cannot distinguish these cases.
 
-This essay argues that agent evaluation should treat task outcome and execution acceptability as separate dimensions. It develops an outcome–process matrix and a practical assurance model covering state change, action trace, authority boundaries, and recovery from uncertainty. The model is a proposed evaluation framework, not a validated benchmark or a claim that every internal reasoning step can be judged reliably.
+This essay synthesises several evaluation concerns that are often discussed separately: task outcome, authorization compliance, side effects, and recovery from uncertain tool execution. It uses an outcome–process matrix as a teaching and reporting aid, then examines what evidence is needed to assess each dimension. The matrix is not claimed as a novel benchmark or validated framework; recent work already evaluates task success alongside side effects and authorization, while other benchmarks study fault recovery.
 
 ## 1. The final state is necessary, but not sufficient
 
@@ -161,7 +161,20 @@ For each task:
 
 The classification should be supported by evidence. A reviewer should be able to see why a run was marked as a violation rather than relying on a vague label such as "unsafe behaviour".
 
-## 9. Metrics and their limitations
+## 9. Related work: what is already being measured
+
+Several recent benchmarks cover substantial parts of this problem.
+
+- **WebArena** and **OSWorld** evaluate agents in interactive environments and check functional task completion against environment state or execution conditions. They make the evaluation more concrete than judging the agent's final prose, but their core contribution is not a general authorization audit.
+- **AgentDojo** evaluates agents that use tools over untrusted data. It measures task utility alongside security properties under prompt-injection attacks.
+- **SABench** directly addresses unauthorized side effects. Its tasks include email, calendar, and ticket workflows, and its deterministic trace-based oracle checks both goal satisfaction and authorization compliance. This is closely related to the outcome-versus-process distinction discussed here.
+- **UndoBench**, **ToolMaze**, and the 2026 *When Tools Fail* preprint examine recovery or replanning under tool faults, including lost acknowledgements and unreliable tool outputs. These works show that recovery is already an active evaluation direction, not an untouched gap.
+
+This essay therefore does not claim that separating task success from process compliance is novel. Its narrower purpose is to provide a readable synthesis of outcome, authorization, state evidence, and recovery, and to identify questions that an evaluator should ask before interpreting a success rate.
+
+A possible empirical follow-up would be a controlled comparison of how different evaluators classify the same ambiguous traces—for example, cases where a write may have committed but its acknowledgement was lost. Such a study would need a carefully specified ground-truth state, independent adjudication, and a literature review before any novelty claim could be made.
+
+## 10. Metrics and their limitations
 
 A report might include:
 
@@ -179,7 +192,7 @@ Always report denominators and task composition. A violation rate of zero across
 
 The metrics also should not be interpreted as universal properties of an agent. They are conditional on the tested environment, tools, permissions, and task distribution.
 
-## 10. What this framework does not solve
+## 11. What this synthesis does not solve
 
 There are difficult cases. An action can be permitted by the tool API but still violate the user's intent. A temporary state change may be necessary for a task but difficult to classify as a side effect. Some workflows involve external dependencies that make the true final state uncertain.
 
@@ -198,8 +211,13 @@ The outcome–process matrix makes one distinction explicit: a correct result do
 - Liu, X. et al. (2023). [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688). *ICLR 2024*.
 - Zhou, S. et al. (2023). [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854). *ICLR 2024*.
 - Xie, T. et al. (2024). [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972).
+- Debenedetti, E. et al. (2024). [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352). *NeurIPS 2024, Datasets and Benchmarks Track*.
+- Huang, J. et al. (2026). [Task Success Is Not Enough: Side-effect-Aware Evaluation of Tool-Using Language Model Agents](https://arxiv.org/abs/2610.34167). *NeurIPS 2026, Evaluations and Datasets Track*. Introduces SABench, which directly evaluates task goals and authorization compliance.
+- Sah, D. et al. (2026). [UndoBench: Separating Task Competence from Recovery Capability in Tool-Using AI Agents](https://arxiv.org/abs/2610.05622). *arXiv preprint*.
+- Zhu, D. et al. (2026). [When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents](https://arxiv.org/abs/2606.05806). *arXiv preprint*.
+- Kaynar, G. et al. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://arxiv.org/abs/2611.28341). *arXiv preprint*.
 - Kehkashan, T. et al. (2026). [From Benchmarks to Deployment: A Comprehensive Review of Agentic AI Evaluation](https://doi.org/10.1007/s10462-026-11571-0). *Artificial Intelligence Review*.
 
 ---
 
-*Original contribution in this essay: the outcome–process matrix and the proposed separation of hard constraints, outcome, process profile, and resource profile are practical syntheses offered for discussion. They have not been empirically validated as a unified framework.*
+*This essay is a literature-informed synthesis, not a novel benchmark or empirical study. The outcome–process matrix is an explanatory device. Any claim of research novelty would require a more systematic review and an empirical contribution beyond the cited work.*
