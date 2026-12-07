@@ -90,7 +90,3 @@ The archive checksum used above was reported by a third-party artifact recheck, 
 - Audit implementation: `audit.py`
 
 The audit script was syntax-checked and its three unit tests passed against synthetic ZIP fixtures, including a deliberately inconsistent trace. These tests validate the audit code's basic behaviour, not the research artifact. **The pinned research archive has not yet been downloaded or audited in this environment.** No empirical result from the paper is claimed as independently reproduced here.
-
-## AI assistance and authorship
-
-This audit scaffold was prepared with AI assistance. It is a starting point for independent technical review, not evidence of unaided authorship. Any subsequent result should identify the exact archive checksum, command, environment, deviations, and checks actually completed.
