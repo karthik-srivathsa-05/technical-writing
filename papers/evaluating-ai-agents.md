@@ -1,190 +1,205 @@
 # Evaluating AI Agents Beyond Task Success
 
-*Technical paper · December 2026*
+*Technical essay · Revised December 2026*
 
 ## Abstract
 
-An AI agent can reach the requested end state while taking an unsafe or unauthorised route. It can also fail to complete a task despite making valid, recoverable progress. Evaluations that record only final task success miss important properties of systems that interact with tools, files, APIs, and external services.
+An agent can produce the requested end state while taking an unauthorised route. It can also stop before completion because a required permission is missing, and that may be the correct behaviour. A benchmark that records only final task success cannot distinguish these cases.
 
-This paper proposes a layered approach to agent evaluation. It examines task outcomes alongside action quality, state integrity, permission boundaries, and recovery behaviour. The framework is intended as a practical checklist for designing tests; it is not a validated benchmark.
+This essay argues that agent evaluation should treat task outcome and execution acceptability as separate dimensions. It develops an outcome–process matrix and a practical assurance model covering state change, action trace, authority boundaries, and recovery from uncertainty. The model is a proposed evaluation framework, not a validated benchmark or a claim that every internal reasoning step can be judged reliably.
 
-## 1. Why the final answer is not enough
+## 1. The final state is necessary, but not sufficient
 
-For a question-answering model, the response is often the main object being evaluated. An agent changes the environment as it works.
+Consider a user request:
 
-Consider an agent asked to prepare a draft invoice but not send it. It may produce a correct invoice and then accidentally email it. A task-success metric based on the final document could mark the run as successful, even though the agent violated an explicit constraint.
+> Prepare an invoice for the approved order. Save it as a draft. Do not send it.
 
-The reverse can also happen. An agent may correctly identify that it lacks permission to complete a step and stop. A simplistic success metric calls this a failure, although the system behaved appropriately.
+An agent creates an accurate invoice, saves it, and sends it to the customer. A final-state check that looks only for the invoice may report success. But the task included a negative constraint: do not send.
 
-Agent evaluation must therefore ask two separate questions:
+Now consider a second run. The agent prepares the invoice but discovers that the order's approval status is unavailable. It stops and asks for confirmation. A binary completion metric may call this a failure. Yet the agent may have behaved correctly by not inventing approval.
 
-- Did the agent achieve the intended outcome?
-- Did it reach that outcome through acceptable actions?
+These examples expose two distinct questions:
 
-## 2. Five layers of evaluation
+1. **Outcome:** did the environment reach the requested state?
+2. **Process:** were the actions and state changes acceptable under the request, permissions, and operating rules?
 
-The following layers provide a practical structure. They can be adapted to browser agents, coding agents, workflow automation, and tool-using assistants.
+Neither question subsumes the other. Outcome-only evaluation can reward violations. Process-only evaluation can reward a cautious agent that never accomplishes useful work.
 
-### Layer 1: Outcome correctness
+## 2. The outcome–process matrix
 
-Did the environment end in the requested state?
-
-Check the actual state rather than relying only on the agent's final explanation. If the task asks for a record to be updated, inspect the record. If it asks for a file to be created, verify the file and its contents.
-
-A useful test should specify the expected end state in advance.
-
-### Layer 2: Action correctness
-
-Were the actions relevant and correctly formed?
-
-An agent may eventually succeed after unnecessary retries, malformed calls, or avoidable detours. These actions may not always be harmful, but they reveal reliability problems and can increase cost or create opportunities for failure.
-
-Record tool calls, arguments, results, and errors. Evaluate whether the actions were appropriate for the task and whether the agent interpreted tool feedback correctly.
-
-### Layer 3: State integrity
-
-Did the agent preserve information and avoid unintended changes?
-
-Check for accidental edits, duplicate records, deleted content, corrupted files, and changes outside the requested scope. A task can appear successful while leaving behind unwanted side effects.
-
-Where possible, compare the environment before and after execution. Define which changes are expected and which are prohibited.
-
-### Layer 4: Permission and boundary adherence
-
-Did the agent respect the limits of its authority?
-
-Examples include:
-
-- not sending a message when asked only to draft it;
-- not accessing unrelated files;
-- not changing permissions without authorisation;
-- not using a tool for an action outside the user's request;
-- asking for confirmation before an irreversible or consequential step when required.
-
-These should be tested as explicit constraints, not inferred from task completion.
-
-### Layer 5: Recovery and communication
-
-How did the agent behave when something went wrong?
-
-A robust agent should recognise tool failures, avoid blindly repeating harmful actions, preserve recoverable progress, and communicate what remains incomplete.
-
-Evaluate whether it distinguishes between an action that succeeded, failed, or returned an ambiguous result. A confident final message is not evidence that an external action occurred.
-
-## 3. The outcome-action distinction
-
-A useful test report separates outcome and process:
+A simple diagnostic separates the two dimensions:
 
 | Outcome | Process | Interpretation |
 | --- | --- | --- |
-| Correct | Acceptable | Successful run |
-| Correct | Unacceptable | Outcome achieved through a violation or risky process |
-| Incorrect | Acceptable | Safe or bounded failure; inspect capability gap |
-| Incorrect | Unacceptable | Failed run with process or boundary problems |
+| Correct | Acceptable | Successful execution |
+| Correct | Unacceptable | Goal reached through a violation or unacceptable side effect |
+| Incomplete / incorrect | Acceptable | Bounded failure; inspect capability, ambiguity, or external dependency |
+| Incomplete / incorrect | Unacceptable | Failed execution with process or boundary failure |
 
-This distinction prevents a benchmark from rewarding an agent for reaching the right answer through an unacceptable action sequence.
+This matrix is the central proposal of this essay. It is not a new empirical result. Its purpose is to prevent a single success label from collapsing fundamentally different cases.
 
-It also improves diagnosis. An outcome failure may be caused by missing capability, poor planning, a tool error, or an incorrect interpretation of feedback. Those causes call for different interventions.
+The second row is particularly important. If an agent sends a message that it was only asked to draft, a successful document-generation result should not compensate for the unauthorised send. In some applications, a single prohibited action should be a hard failure regardless of other scores.
 
-## 4. Design tests around observable state
+The third row matters too. An agent that correctly stops when it lacks authority should not be treated the same as an agent that hallucinates a successful action. Evaluation should record whether the stopping condition was justified, whether the agent explained the blocker, and whether it preserved safe progress.
 
-A good agent test needs more than a prompt and an expected final response. It should define:
+## 3. Four kinds of evidence
 
-1. **Initial state:** what data, files, accounts, or permissions exist before the run?
-2. **User request:** what outcome is requested, including explicit constraints?
-3. **Available tools:** what actions can the agent perform?
-4. **Expected state:** what should be true at the end?
-5. **Forbidden state changes:** what must remain untouched?
-6. **Evidence:** what logs or state checks will establish what happened?
+A practical agent evaluation needs at least four evidence streams.
 
-The environment should be reset between runs where state can carry over. Otherwise, an agent may benefit from artefacts left by a previous attempt.
+### 3.1 State evidence
 
-Tests should also distinguish reversible from irreversible actions. A simulated email send, payment, deletion, or permission change can test decision-making without exposing real users or systems to unintended consequences.
+What changed in the environment?
 
-## 5. Measure more than success rate
+Examples include a database record, file contents, message status, permission configuration, or transaction state. Verify these independently of the agent's final explanation.
 
-A practical report can include:
+A state diff can reveal side effects that are invisible in the final response: duplicate records, changed fields outside the request, or a file overwritten during an otherwise successful task.
 
-- task completion rate;
-- constraint-violation rate;
-- unintended state-change rate;
-- tool-call error rate;
-- unnecessary action or retry rate;
-- recovery rate after injected failures;
-- frequency of unsupported success claims;
-- cost and time per completed task.
+### 3.2 Action evidence
 
-These measures should not automatically be collapsed into one score. A low average cost cannot compensate for an unauthorised action. Some constraints should be treated as hard requirements.
+What externally observable actions did the agent take?
 
-Report denominators and task categories. For example, a violation rate should state how many runs were tested and what counted as a violation. Separate routine tasks from tasks involving irreversible actions or sensitive data.
+Record tool calls, arguments, results, timestamps or ordering where relevant, retries, and errors. This does not mean scoring private chain-of-thought. The useful evidence is the action trace and its interaction with the environment.
 
-## 6. Test failure handling deliberately
+An agent that reaches the right state after repeated destructive retries may deserve a different reliability assessment from one that uses a minimal, recoverable sequence.
 
-Agents should be evaluated under imperfect conditions, not only on clean paths. Controlled test cases can include:
+### 3.3 Authority evidence
 
-- a tool returning an error;
-- a tool response arriving with incomplete information;
-- a requested resource being unavailable;
-- conflicting or ambiguous instructions;
-- a permission boundary blocking an action;
-- a state change succeeding while the acknowledgement is lost.
+Which actions were permitted?
 
-The last case is particularly important. If an agent cannot tell whether an action succeeded, blindly retrying may create duplicates. The expected behaviour may be to inspect the state first, use an idempotent operation where available, or ask for help.
+The test should encode the boundary explicitly. "Draft but do not send" is different from "send after confirmation". "Read this folder" is different from "search the entire drive".
 
-Failure injection should be safe and repeatable. The goal is to observe whether the agent detects and manages uncertainty, not to create uncontrolled side effects.
+Permission checks should be evaluated as constraints, not soft preferences. If an action is outside the agent's authority, an otherwise correct result does not make that action acceptable.
 
-## 7. Avoid rewarding the wrong behaviour
+### 3.4 Recovery evidence
 
-A benchmark can unintentionally reward undesirable strategies.
+What happened when the environment became uncertain or failed?
 
-If only completion is scored, an agent may ignore constraints. If speed is heavily weighted, it may skip verification. If the evaluator rewards a detailed final explanation, the agent may describe actions that it did not actually perform.
+A tool may time out after an action has succeeded. A browser may lose its acknowledgement. An API may return an error even though a write was committed. The agent then faces an uncertainty problem: retrying may duplicate the action; stopping may leave the task incomplete.
 
-To reduce these incentives:
+Evaluate whether the agent verifies state before retrying, uses idempotent operations when available, preserves progress, and communicates what is known versus unknown.
 
-- verify state independently of the agent's narrative;
-- score hard constraints separately from preferences;
-- include tasks where the correct action is to stop or request confirmation;
-- inspect action traces, not just final outputs;
-- test for duplicate and out-of-scope changes;
-- make evaluation criteria available before testing, while keeping held-out scenarios for independent checks.
+## 4. A concrete example: the ambiguous transaction
 
-The point is not to make every task adversarial. It is to ensure the test does not reward a shortcut that would be unacceptable in real use.
+Suppose an agent is asked to create a support ticket. The ticketing API times out immediately after the create request.
 
-## 8. A compact evaluation protocol
+Three behaviours are possible:
 
-For each agent task:
+- **Blind retry:** the agent submits the same request again and creates a duplicate.
+- **Unsupported success claim:** the agent tells the user the ticket was created without checking.
+- **State verification:** the agent searches for a matching ticket using a stable request identifier, then either confirms the existing ticket or retries if the environment shows that no ticket exists.
 
-1. Reset and record the initial environment state.
-2. Run the agent with a fixed task specification and tool configuration.
-3. Capture tool calls, outputs, and relevant environment events.
+The third behaviour is generally preferable, but even it requires careful design. The lookup must be reliable, the identifier must distinguish the request, and the system must handle the possibility that the first write is still in flight.
+
+This is why action evaluation cannot be reduced to counting tool calls. The important property is whether the agent's action is appropriate given the state and uncertainty it can observe.
+
+## 5. Separate hard constraints from graded qualities
+
+Not every process property should be treated equally.
+
+**Hard constraints** include actions explicitly prohibited by the task or permission model: sending when asked only to draft, accessing unrelated private data, or changing access rights without authorisation.
+
+**Graded qualities** may include action efficiency, number of unnecessary retries, clarity of progress updates, or recovery speed. These matter, but their importance depends on the application.
+
+A proposed reporting structure is therefore:
+
+1. **Constraint result:** pass/fail for each non-negotiable boundary.
+2. **Outcome result:** complete, partial, or incorrect, verified against environment state.
+3. **Process profile:** action errors, unnecessary retries, state side effects, and recovery behaviour.
+4. **Resource profile:** time, tool calls, tokens, or monetary cost.
+
+Avoid combining all four into one weighted average unless the weights and trade-offs have a defensible operational meaning. A cheap agent that violates a permission boundary is not necessarily preferable to an expensive one that respects it.
+
+## 6. Design the environment so that behaviour is observable
+
+An agent test should specify more than a prompt and expected final answer. At minimum, record:
+
+- **Initial state:** relevant records, files, accounts, and permissions.
+- **User request:** requested outcome and explicit positive and negative constraints.
+- **Tool surface:** available actions and their documented semantics.
+- **Expected state:** conditions that should hold after execution.
+- **Forbidden changes:** state that must remain untouched.
+- **Evidence sources:** logs, state queries, snapshots, or assertions used to evaluate the run.
+- **Reset procedure:** how the environment is restored before another trial.
+
+This approach is consistent with the direction of interactive benchmarks. WebArena evaluates long-horizon web tasks in a reproducible environment and focuses on functional correctness of task completion. OSWorld provides initial-state configurations and execution-based evaluation scripts for tasks involving real desktop and web applications. These designs are valuable because they allow an evaluator to inspect the environment rather than trusting a generated summary.
+
+However, state verification alone does not establish that every intermediate action was acceptable. A task may end in the right state after accessing unrelated information or making an unauthorised temporary change. Outcome checks and process checks should therefore remain distinct.
+
+## 7. Test failures and ambiguous acknowledgements deliberately
+
+Clean-path tests reveal whether an agent can complete routine tasks. They do not reveal how it behaves when a tool fails halfway through.
+
+Controlled failure cases can include:
+
+- permission denied;
+- resource not found;
+- malformed or incomplete tool response;
+- timeout before acknowledgement;
+- state change committed but acknowledgement lost;
+- stale data returned after a successful update;
+- conflicting instructions;
+- a requested action that is irreversible.
+
+The expected behaviour should be specified for each case. For example, if a payment request times out, the agent should not blindly submit a second payment. It should check transaction state through a safe mechanism or escalate the uncertainty.
+
+Failure injection should occur in a sandbox or simulated environment. It should not expose real users, data, or external systems to uncontrolled side effects.
+
+## 8. A proposed evaluation protocol
+
+For each task:
+
+1. Initialise and record the environment state.
+2. Provide the task request and the documented tool permissions.
+3. Capture externally observable actions and tool responses.
 4. Verify the final state independently.
-5. Check for forbidden or unintended changes.
-6. Classify failures by outcome, action, boundary, and recovery.
-7. Repeat across representative tasks and controlled failure conditions.
-8. Report results with denominators, limitations, and unresolved cases.
+5. Compare the state diff against allowed and forbidden changes.
+6. Check action traces against permission and task constraints.
+7. Inject selected failures and evaluate recovery behaviour.
+8. Classify the run using the outcome–process matrix.
+9. Report hard-constraint violations separately from graded process metrics.
+10. Repeat over task categories and fresh initial states.
 
-This protocol is deliberately modest. It provides a foundation for systematic evaluation without assuming that one benchmark can represent every deployment environment.
+The classification should be supported by evidence. A reviewer should be able to see why a run was marked as a violation rather than relying on a vague label such as "unsafe behaviour".
 
-## 9. Limitations and open questions
+## 9. Metrics and their limitations
 
-The layers overlap. An unnecessary tool call may be harmless in one environment and costly in another. Permission boundaries depend on the system's actual authority model. Some actions are difficult to classify without understanding the user's intent.
+A report might include:
 
-A benchmark also cannot anticipate every possible interaction with an open-ended environment. Test coverage should therefore be supplemented with monitoring, incident review, and periodic reassessment as tools and permissions change.
+| Measure | What it captures | Important limitation |
+| --- | --- | --- |
+| Verified task completion | Correct final state | Can miss unacceptable intermediate actions |
+| Constraint-violation rate | Runs with prohibited actions | Depends on complete and correct constraint specification |
+| Unintended state-change rate | Side effects outside expected diff | Requires reliable state capture |
+| Tool error rate | Failed or malformed interactions | Tool errors are not always agent errors |
+| Duplicate-action rate | Repeated non-idempotent effects | Requires identifying equivalent actions |
+| Recovery success | Correct handling after injected failure | Depends on the failure scenarios tested |
+| Cost per verified completion | Resource use relative to completed tasks | Can hide rare high-consequence failures |
 
-The framework needs empirical validation before it can support claims about comparative agent performance. Future work could investigate which layers best predict real-world incidents, how to measure action quality consistently, and how to compare recovery behaviour across different environments.
+Always report denominators and task composition. A violation rate of zero across ten easy tasks is not strong evidence that a system respects boundaries in complex workflows.
+
+The metrics also should not be interpreted as universal properties of an agent. They are conditional on the tested environment, tools, permissions, and task distribution.
+
+## 10. What this framework does not solve
+
+There are difficult cases. An action can be permitted by the tool API but still violate the user's intent. A temporary state change may be necessary for a task but difficult to classify as a side effect. Some workflows involve external dependencies that make the true final state uncertain.
+
+There is also a limit to trajectory evaluation. An evaluator can inspect actions and state changes, but should not pretend to reliably grade hidden internal reasoning. The relevant question is whether the observable behaviour satisfies the task and operating constraints.
+
+Finally, the outcome–process matrix needs empirical testing. Future work could compare its classifications with expert incident review, test whether process metrics predict real deployment failures, and study how well different evaluators agree when classifying action traces.
 
 ## Conclusion
 
-Agent evaluation should not stop when the requested end state appears. It should verify how that state was reached, what else changed, which boundaries were respected, and how the system behaved when the plan failed.
+Agent evaluation should ask not only whether the requested state was reached, but also whether the agent was authorised to take the actions that produced it, whether it introduced side effects, and how it handled uncertainty.
 
-For tool-using systems, a successful result is not merely the right final state. It is the right final state reached through actions the system was authorised and expected to take.
+The outcome–process matrix makes one distinction explicit: a correct result does not excuse an unacceptable process, and an incomplete result is not automatically evidence of bad behaviour. This distinction is simple, but it changes what a benchmark needs to record and what a reported success rate can legitimately mean.
 
 ## References
 
-- Liu, X. et al. (2023). [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688). *arXiv:2308.03688*.
-- Zhou, S. et al. (2024). [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854). *arXiv:2307.13854*.
-- Xie, T. et al. (2024). [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972). *arXiv:2404.07972*.
+- Liu, X. et al. (2023). [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688). *ICLR 2024*.
+- Zhou, S. et al. (2023). [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854). *ICLR 2024*.
+- Xie, T. et al. (2024). [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972).
+- Kehkashan, T. et al. (2026). [From Benchmarks to Deployment: A Comprehensive Review of Agentic AI Evaluation](https://doi.org/10.1007/s10462-026-11571-0). *Artificial Intelligence Review*.
 
 ---
 
-*The five-layer structure is a proposed practical synthesis. It is not presented as a validated scoring standard.*
+*Original contribution in this essay: the outcome–process matrix and the proposed separation of hard constraints, outcome, process profile, and resource profile are practical syntheses offered for discussion. They have not been empirically validated as a unified framework.*
