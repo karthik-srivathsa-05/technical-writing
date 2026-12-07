@@ -94,7 +94,7 @@ For human or model evaluators, raw percentage agreement is easy to understand bu
 
 For ordinal or multi-rater data, other statistics may be more appropriate. The choice depends on the scale, missingness, number of raters, and study design. No agreement coefficient can replace inspection of disagreement cases.
 
-For LLM judges, agreement, repeatability, and bias should be tested separately. Zheng et al. (2023) documented position, verbosity, and self-enhancement concerns in LLM-as-a-judge evaluation. A 2026 preprint by Norman et al. reports that high test–retest consistency can coexist with position bias, illustrating why repeatability should not be mistaken for impartiality.
+For LLM judges, agreement, repeatability, and bias should be tested separately. Zheng et al. (2023) documented position, verbosity, and self-enhancement concerns in LLM-as-a-judge evaluation. This is a concrete example of why repeatability should not be mistaken for impartiality: a judge may consistently favour one presentation order. The Stanford *AI Measurement Science* textbook provides a broader measurement framework for analysing reliability and validity.
 
 A minimum practical check for an automated judge is to measure:
 - agreement with independent human assessments on the target task;
@@ -161,7 +161,7 @@ The practical discipline is to ask what varied, what was held fixed, and what in
 - Truong, S. T. and Koyejo, S. (2025). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University.
 - Liang, P. et al. (2022). [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110). *arXiv:2211.09110*.
 - Zheng, L. et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper.pdf). *NeurIPS 2023*.
-- Norman, J. D., Rivera, M. U., and Hughes, D. A. (2026). [Reliability without Validity](https://arxiv.org/abs/2606.19544). *arXiv preprint*.
+- Truong, S. T. and Koyejo, S. (2026). [AI Measurement Science](https://aims.stanford.edu/textbook/). Stanford University.
 
 ---
 
