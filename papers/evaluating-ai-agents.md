@@ -213,9 +213,8 @@ The outcome–process matrix makes one distinction explicit: a correct result do
 - Xie, T. et al. (2024). [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972).
 - Debenedetti, E. et al. (2024). [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352). *NeurIPS 2024, Datasets and Benchmarks Track*.
 - Huang, J. et al. (2026). [Task Success Is Not Enough: Side-effect-Aware Evaluation of Tool-Using Language Model Agents](https://arxiv.org/abs/2610.34167). *NeurIPS 2026, Evaluations and Datasets Track*. Introduces SABench, which directly evaluates task goals and authorization compliance.
-- Sah, D. et al. (2026). [UndoBench: Separating Task Competence from Recovery Capability in Tool-Using AI Agents](https://arxiv.org/abs/2610.05622). *arXiv preprint*.
 - Zhu, D. et al. (2026). [When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents](https://arxiv.org/abs/2606.05806). *arXiv preprint*.
-- Kaynar, G. et al. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://arxiv.org/abs/2611.28341). *arXiv preprint*.
+- Kaynar, G., Yan, B., and Kingsford, C. (2026). [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://gunkaynar.com/publications/fabricate.html). *NeurIPS 2026 Workshop: Who Verifies the Agents?*
 - Kehkashan, T. et al. (2026). [From Benchmarks to Deployment: A Comprehensive Review of Agentic AI Evaluation](https://doi.org/10.1007/s10462-026-11571-0). *Artificial Intelligence Review*.
 
 ---
