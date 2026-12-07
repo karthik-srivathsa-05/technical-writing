@@ -42,6 +42,7 @@ If the archive checksum differs, stop and resolve the version discrepancy. Do no
 Python 3.10+; standard library only.
 
 ```bash
+python -m unittest -v
 python audit.py /path/to/artifact_v9.zip > audit-output.json
 ```
 
@@ -88,7 +89,7 @@ The archive checksum used above was reported by a third-party artifact recheck, 
 - Replication package: [Zenodo DOI 10.5281/zenodo.23683806](https://doi.org/10.5281/zenodo.23683806)
 - Audit implementation: `audit.py`
 
-The audit script was syntax-checked and exercised against a synthetic ZIP fixture with known expected outcomes. **The pinned research archive has not yet been downloaded or audited in this environment.** No empirical result from the paper is claimed as independently reproduced here.
+The audit script was syntax-checked and its three unit tests passed against synthetic ZIP fixtures, including a deliberately inconsistent trace. These tests validate the audit code's basic behaviour, not the research artifact. **The pinned research archive has not yet been downloaded or audited in this environment.** No empirical result from the paper is claimed as independently reproduced here.
 
 ## AI assistance and authorship
 
