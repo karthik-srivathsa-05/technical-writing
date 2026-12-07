@@ -24,6 +24,9 @@ This list supports the essays in the repository. The references are grouped by t
 - Liu, Y., Liu, Y., and Lu, Q. (2026). [RetryBench: Separating Retry Permission from Recovery Outcomes in GPT Tool Use](https://arxiv.org/abs/2610.15884). *arXiv preprint*. Separates retry permission under a tool contract from the outcome of recovery.
 - Li, J. (2026). [LIMBO: how LLM agents recover when a write's outcome is uncertain](https://github.com/jaxblack/limbo-bench). Public benchmark code and analysis project. Includes post-commit timeouts, late commits, partial writes, duplicate delivery, contract variants, and effect-ledger grading. Its associated manuscript should be treated according to its current publication status; the public repository is the directly inspectable artifact.
 
+- Cao, Z. et al. (2026). [Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution](https://arxiv.org/abs/2610.32285). *arXiv preprint*. Introduces TraceTrial-Bench, with trajectory tracing, multi-source evidence acquisition, and run-level failure attribution across agent harnesses.
+- Im, S. (2026). [When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench](https://arxiv.org/abs/2611.14581). *arXiv preprint*. Compares four evaluation approaches on shared agent episodes and audits them against independently annotated human labels.
+
 ## Reading guidance
 
 When using a source, check the original paper for:
