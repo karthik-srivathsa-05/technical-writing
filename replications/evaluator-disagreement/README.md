@@ -78,6 +78,10 @@ Only after the archive checks pass should a deeper analysis proceed. Priority qu
 
 These are questions to investigate, not pre-judged defects or claims of novelty.
 
+The archive checksum used above was reported by a third-party artifact recheck, which states that it matched Zenodo's metadata. That report also publishes independently recalculated descriptive counts. It is not the paper's authorship record or a peer-reviewed replication, and this repository has not independently downloaded or verified the archive. The checksum and any reference totals must therefore be treated as provisional audit sentinels until this project verifies the bytes itself.
+
+- Third-party recheck: [Cairn Commons artifact recheck](https://cairncommons.dev/post/52429135-e4fa-4e16-aa7d-065adde35948). This is a secondary, non-peer-reviewed report; it is used only to document where the expected checksum came from, not as a substitute for primary data.
+
 ## Provenance
 
 - Primary paper: [arXiv:2611.14581](https://arxiv.org/abs/2611.14581)
